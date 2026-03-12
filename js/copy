@@ -1,0 +1,54 @@
+// game loop
+let playgame = setInterval(draw, 100); // ✅ setInterval
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // draw snake
+  for (let i = 0; i < snake.length; i++) {
+    ctx.fillStyle = "#fff";
+    ctx.strokeStyle = "red";
+    ctx.fillRect(snake[i].x, snake[i].y, scale, scale);
+    ctx.strokeRect(snake[i].x, snake[i].y, scale, scale);
+  }
+
+  // draw food
+  ctx.fillStyle = "#ff0";
+  ctx.strokeStyle = "green";
+  ctx.fillRect(food.x, food.y, scale, scale);
+  ctx.strokeRect(food.x, food.y, scale, scale);
+
+  // old head position
+  let snakeX = snake[0].x;
+  let snakeY = snake[0].y;
+
+  // movement
+  if (d === "left") snakeX -= scale;
+  if (d === "up") snakeY -= scale;
+  if (d === "right") snakeX += scale;
+  if (d === "down") snakeY += scale;
+
+  // wall wrap
+  if (snakeX >= canvas.width) snakeX = 0;
+  if (snakeY >= canvas.height) snakeY = 0;
+  if (snakeX < 0) snakeX = canvas.width - scale;
+  if (snakeY < 0) snakeY = canvas.height - scale;
+
+  // new head
+  let newHead = {
+    x: snakeX,
+    y: snakeY,
+  };
+
+  // eat food
+  if (snakeX === food.x && snakeY === food.y) {
+    food = {
+      x: Math.floor(Math.random() * columns) * scale,
+      y: Math.floor(Math.random() * rows) * scale,
+    };
+  } else {
+    snake.pop();
+  }
+
+  snake.unshift(newHead);
+}
